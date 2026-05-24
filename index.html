@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotational Motion & Torque - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #6366f1;
+            background: #e0e7ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans animate-fade-in">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-indigo-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-indigo-400">
+                Rotational Motion & Torque
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Extended Rigid Bodies</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Torque (τ)</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Planar Couples</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Static Equilibrium</span>
+            </div>
+            <div class="bg-indigo-950/55 p-6 rounded-xl border border-indigo-800/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">IB/AQA/OCR/EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Distinguish between point masses and extended rigid bodies.</li>
+                    <li>Define torque ($\tau$) as the turning effect of a force and apply $\tau = F r \sin\theta$.</li>
+                    <li>Explain how couples produce pure rotational acceleration without linear translation.</li>
+                    <li>Apply conditions of static equilibrium ($\Sigma F = 0$ and $\Sigma \tau = 0$) to planar structures.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "Treating bodies as points with no dimensions is appropriate up to a point but insufficient for dealing with real-life examples where the forces are not applied along a line passing through the centre of mass of an object. When dealing with extended objects, they are modeled as rigid bodies with constant distances between internal points. This mathematical modeling has key historical applications such as the design of suspension bridges, cranes, and James Watt's rotational steam engines during the Industrial Revolution."
+            </p>
+        </section>
+
+        <!-- Section 1: Rigid Bodies & Center of Mass -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">1. Extended Rigid Bodies</h2>
+            <p>
+                In simpler kinematics, objects are treated as dimensionless point masses. However, real-world objects have size, structure, and mass distribution. We model these as <strong>rigid bodies</strong> (objects where the distance between any two internal points remains perfectly constant under external forces).
+            </p>
+            <p>
+                The <strong>Center of Mass (CM)</strong> of a rigid body is the unique point through which a single applied force produces translation *without causing any rotation*.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Linear Translation</span>
+                    <p class="text-xs text-slate-600">
+                        When an unbalanced force acts directly aligned with the center of mass, the body undergoes pure linear translation. All points of the body accelerate at the same rate.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Rotational Acceleration</span>
+                    <p class="text-xs text-slate-600">
+                        When a force acts off-center (offset from the center of mass), it produces an unbalanced turning effect. The body undergoes both translational and rotational acceleration about its CM.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Torque Principle -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">2. The Principle of Torque</h2>
+            <p>
+                <strong>Torque ($\tau$)</strong> (sometimes called a *moment*) is the quantitative measure of a force's tendency to rotate a body about a pivot axis.
+            </p>
+            <p>
+                For an applied force $F$ acting at a distance vector $r$ (displacement from pivot to the point of force application) at an angle $\theta$ relative to the lever arm:
+            </p>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$\tau = F r \sin\theta \quad (\text{N m})$$
+            </div>
+            <p class="text-sm">
+                Because only the perpendicular component of force ($F_{\perp} = F \sin\theta$) contributes to the turning effect:
+            </p>
+            <ul class="list-disc ml-6 space-y-1 text-xs text-slate-600">
+                <li><strong>Maximum torque</strong> is achieved when the force acts perpendicular to the lever arm ($\theta = 90^\circ \implies \sin\theta = 1$).</li>
+                <li><strong>Zero torque</strong> is produced if the force acts parallel or anti-parallel to the lever arm ($\theta = 0^\circ \text{ or } 180^\circ \implies \sin\theta = 0$).</li>
+                <li>Torque is a <strong>vector quantity</strong>. Planar torques are classified as clockwise (negative) or anticlockwise (positive).</li>
+            </ul>
+        </section>
+
+        <!-- Section 3: Couples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">3. Rotational Couples</h2>
+            <p>
+                A <strong>couple</strong> consists of a pair of equal and opposite forces acting parallel but not along the same straight line:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-indigo-900">Properties of a Couple</h3>
+                    <ul class="list-disc ml-5 text-xs text-slate-700 space-y-2">
+                        <li>The net translational force is zero ($\Sigma F = F - F = 0$). This means a couple produces **pure rotation** without any linear acceleration of the center of mass.</li>
+                        <li>The torque of a couple is independent of the location of the pivot axis and depends only on the perpendicular separation ($d$) between the force lines:</li>
+                    </ul>
+                    <div class="p-3 bg-indigo-50 border border-indigo-100 rounded-lg text-center font-mono text-xs font-bold text-indigo-950">
+                        $$\tau_{\text{couple}} = F \cdot d$$
+                    </div>
+                </div>
+
+                <div class="bg-slate-100 p-5 rounded-xl space-y-2 text-xs">
+                    <h4 class="font-bold text-slate-800">Newton's First Law for Rotation</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        "An object continues to remain stationary or rotate at a constant angular velocity unless acted on by an external net torque."
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Planar rotators maintain a constant state of angular momentum until an external unbalanced torque causes an angular acceleration.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Static Equilibrium -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">4. Planar Static Equilibrium</h2>
+            <p>
+                For a rigid body to remain in complete mechanical static equilibrium, it must satisfy two conditions simultaneously:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">1. Translational Equilibrium</span>
+                    <p class="text-xs text-slate-600">
+                        The vector sum of all external forces acting on the body must be zero, preventing any linear acceleration:
+                    </p>
+                    <div class="font-mono text-center text-sm font-bold bg-slate-50 p-2 rounded">
+                        $$\Sigma F_x = 0 \quad \text{and} \quad \Sigma F_y = 0$$
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">2. Rotational Equilibrium (Principle of Moments)</span>
+                    <p class="text-xs text-slate-600">
+                        The sum of all external torques about *any* arbitrary pivot point must be zero, preventing angular acceleration:
+                    </p>
+                    <div class="font-mono text-center text-sm font-bold bg-slate-50 p-2 rounded">
+                        $$\Sigma \tau = 0 \implies \Sigma \tau_{\text{clockwise}} = \Sigma \tau_{\text{anticlockwise}}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Worked Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">5. Worked Examples</h2>
+            
+            <!-- Worked Example 1 -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Worked Example 1: The Hanging Sign</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: A uniform horizontal beam of length $4.0\text{ m}$ and mass $8.0\text{ kg}$ is hinged to a wall. A sign of mass $70.0\text{ kg}$ hangs from the center of the beam. A supporting cable attached to the beam $0.5\text{ m}$ from its outer end makes an angle of $45^\circ$ with the horizontal. Find the tension in the cable and the horizontal and vertical forces exerted on the beam by the hinge.
+                </p>
+                <!-- SVG Vector Illustration for Example 1 -->
+                <div class="bg-slate-900 rounded-lg p-4 flex justify-center">
+                    <svg width="280" height="140" viewBox="0 0 280 140" class="overflow-visible">
+                        <!-- Wall -->
+                        <rect x="10" y="10" width="10" height="110" fill="#475569" />
+                        <line x1="20" y1="10" x2="20" y2="120" stroke="#cbd5e1" stroke-width="1.5" />
+                        <!-- Beam -->
+                        <rect x="20" y="80" width="200" height="10" fill="#a16207" stroke="#451a03" stroke-width="1" />
+                        <!-- Sign -->
+                        <rect x="100" y="90" width="40" height="25" fill="#1e293b" stroke="#cbd5e1" />
+                        <text x="120" y="106" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">SIGN</text>
+                        <!-- Hanger lines for sign -->
+                        <line x1="105" y1="88" x2="105" y2="90" stroke="#cbd5e1" />
+                        <line x1="135" y1="88" x2="135" y2="90" stroke="#cbd5e1" />
+                        <!-- Cable -->
+                        <line x1="20" y1="30" x2="195" y2="80" stroke="#f43f5e" stroke-width="1.5" />
+                        <!-- Pivot indicator -->
+                        <circle cx="20" cy="85" r="3" fill="#ef4444" />
+                        <!-- Dimensions -->
+                        <text x="120" y="75" font-size="8" fill="#94a3b8" text-anchor="middle">L = 4.0m</text>
+                        <text x="195" y="70" font-size="8" fill="#f43f5e" text-anchor="middle">45°</text>
+                    </svg>
+                </div>
+                <div class="derivation-block text-xs space-y-3">
+                    <p class="font-bold text-slate-900">Step-by-step Solution:</p>
+                    <p>
+                        <b>1. Identify all forces acting on the beam:</b><br>
+                        • Weight of the beam ($W_b = m_b \cdot g = 8.0 \times 9.81 = 78.48\text{ N}$) acting at its center of gravity ($2.0\text{ m}$ from hinge).<br>
+                        • Weight of the sign ($W_s = m_s \cdot g = 70.0 \times 9.81 = 686.7\text{ N}$) acting at its center ($2.0\text{ m}$ from hinge).<br>
+                        • Tension $T$ in the cable, acting at an angle of $45^\circ$ at a distance of $3.5\text{ m}$ from the hinge.<br>
+                        • Hinge forces: Horizontal force $H$ (pointing right) and vertical force $V$ (pointing up).
+                    </p>
+                    <p>
+                        <b>2. Apply Rotational Equilibrium ($\Sigma \tau = 0$) about the hinge pivot to find $T$:</b><br>
+                        Taking clockwise moments as negative and anticlockwise moments as positive:<br>
+                        $$\Sigma \tau = (T \sin 45^\circ \times 3.5\text{ m}) - (W_b \times 2.0\text{ m}) - (W_s \times 2.0\text{ m}) = 0$$<br>
+                        $$T \sin 45^\circ \times 3.5 = (78.48 \times 2.0) + (686.7 \times 2.0)$$<br>
+                        $$2.4749 \cdot T = 157.0 + 1373.4 = 1530.4\text{ N m}$$<br>
+                        $$T = \frac{1530.4}{2.4749} \approx \mathbf{618.4\text{ N}}$$
+                    </p>
+                    <p>
+                        <b>3. Apply Translational Equilibrium ($\Sigma F_x = 0$ and $\Sigma F_y = 0$) to find Hinge Forces:</b><br>
+                        • <u>Horizontal:</u><br>
+                        $$\Sigma F_x = H - T \cos 45^\circ = 0 \implies H = 618.4 \times \cos 45^\circ \approx \mathbf{437.3\text{ N}}$$<br>
+                        • <u>Vertical:</u><br>
+                        $$\Sigma F_y = V + T \sin 45^\circ - W_b - W_s = 0$$<br>
+                        $$V + (618.4 \times \sin 45^\circ) - 78.48 - 686.7 = 0$$<br>
+                        $$V + 437.3 - 765.2 = 0 \implies V \approx \mathbf{327.9\text{ N}}$$
+                    </p>
+                </div>
+            </div>
+
+            <!-- Worked Example 2 -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">Worked Example 2: The Leaning Ladder</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: A uniform ladder of mass $12.0\text{ kg}$ leans against a smooth, vertical wall. The ladder is at rest and makes an angle of $55^\circ$ with the horizontal ground. Determine the normal reaction force $N_w$ from the wall, the normal force $N_f$ from the floor, and the minimum coefficient of static friction $\mu_s$ between the floor and the ladder so it does not slip.
+                </p>
+                <!-- SVG Vector Illustration for Example 2 -->
+                <div class="bg-slate-900 rounded-lg p-4 flex justify-center">
+                    <svg width="280" height="140" viewBox="0 0 280 140" class="overflow-visible">
+                        <!-- Wall (Vertical) -->
+                        <line x1="80" y1="10" x2="80" y2="120" stroke="#64748b" stroke-width="4" />
+                        <!-- Ground (Horizontal) -->
+                        <line x1="40" y1="120" x2="240" y2="120" stroke="#cbd5e1" stroke-width="3" />
+                        <!-- Ladder -->
+                        <line x1="164" y1="120" x2="80" y2="30" stroke="#f59e0b" stroke-width="4" />
+                        <!-- Forces markers -->
+                        <path d="M 80 30 L 110 30" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red-ex2)" />
+                        <text x="115" y="33" font-size="8" fill="#ef4444" font-weight="bold">Nw</text>
+
+                        <path d="M 122 75 L 122 105" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue-ex2)" />
+                        <text x="126" y="103" font-size="8" fill="#3b82f6" font-weight="bold">W = mg</text>
+
+                        <path d="M 164 120 L 164 90" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green-ex2)" />
+                        <text x="168" y="95" font-size="8" fill="#10b981" font-weight="bold">Nf</text>
+
+                        <path d="M 164 120 L 134 120" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrow-cyan-ex2)" />
+                        <text x="126" y="117" font-size="8" fill="#06b6d4" font-weight="bold">fs</text>
+
+                        <!-- Angle -->
+                        <text x="145" y="115" font-size="8" fill="#cbd5e1">55°</text>
+
+                        <defs>
+                            <marker id="arrow-red-ex2" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#ef4444" /></marker>
+                            <marker id="arrow-blue-ex2" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#3b82f6" /></marker>
+                            <marker id="arrow-green-ex2" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                            <marker id="arrow-cyan-ex2" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#06b6d4" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="derivation-block text-xs space-y-3">
+                    <p class="font-bold text-slate-900">Step-by-step Solution:</p>
+                    <p>
+                        <b>1. Identify all forces acting on the ladder:</b><br>
+                        • Weight of the ladder ($W = m \cdot g = 12.0 \times 9.81 = 117.72\text{ N}$) acting vertically down from the geometric midpoint.<br>
+                        • Wall reaction force $N_w$ acting horizontally to the right at the top of the ladder.<br>
+                        • Ground reaction force $N_f$ acting vertically upwards at the base of the ladder.<br>
+                        • Static friction force $f_s$ acting horizontally to the left at the base (opposing outward slipping).
+                    </p>
+                    <p>
+                        <b>2. Apply Rotational Equilibrium ($\Sigma \tau = 0$) about the base (pivot at the floor):</b><br>
+                        Let the length of the ladder be $L$. Take moments about the base to eliminate the ground reactions $N_f$ and $f_s$:<br>
+                        $$\Sigma \tau = (N_w \times L \sin 55^\circ) - \left(W \times \frac{L}{2} \cos 55^\circ\right) = 0$$<br>
+                        Divide out $L$ and rearrange:<br>
+                        $$N_w \sin 55^\circ = \frac{117.72}{2} \cos 55^\circ$$<br>
+                        $$N_w = \frac{58.86}{\tan 55^\circ} = \frac{58.86}{1.4281} \approx \mathbf{41.2\text{ N}}$$
+                    </p>
+                    <p>
+                        <b>3. Apply Translational Equilibrium to find $N_f$ and $f_s$:</b><br>
+                        • <u>Vertical:</u><br>
+                        $$\Sigma F_y = N_f - W = 0 \implies N_f = 117.72\text{ N} \approx \mathbf{117.7\text{ N}}$$<br>
+                        • <u>Horizontal:</u><br>
+                        $$\Sigma F_x = N_w - f_s = 0 \implies f_s = N_w \approx \mathbf{41.2\text{ N}}$$
+                    </p>
+                    <p>
+                        <b>4. Find the minimum static friction coefficient ($\mu_s$):</b><br>
+                        At the threshold of slipping, the friction force reaches its maximum possible value ($f_s \leq \mu_s N_f$):<br>
+                        $$\mu_s \geq \frac{f_s}{N_f} = \frac{41.2\text{ N}}{117.72\text{ N}} \approx \mathbf{0.35}$$
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Investigations -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-indigo-950 border-b-2 border-indigo-200 pb-2">6. Investigations</h2>
+
+            <!-- Simulation A: Torque Vector Lab -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation A: Torque Wrench Lab</h3>
+                <p class="text-sm">
+                    Investigate how force magnitude ($F$), radius distance ($r$), and angle ($\theta$) affect the resultant torque on a bolt. Adjust the sliders to see the perpendicular component ($F_{\perp} = F \sin\theta$) and parallel component ($F_{\parallel} = F \cos\theta$) of the force vector live.
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-torque">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Interactive: <span class="text-indigo-400 font-bold">Wrench Vector Lab</span></div>
+                        <div>Radial arm ($r$): <span id="lbl-torque-r" class="text-emerald-400">1.50 m</span></div>
+                        <div>Force Angle ($\theta$): <span id="lbl-torque-theta" class="text-amber-400">90°</span></div>
+                        <div>Torque ($\tau$): <span id="lbl-torque-val" class="text-cyan-400 font-bold">0.0 Nm</span></div>
+                    </div>
+
+                    <!-- SVG representation of Wrench and Bolt system -->
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                            <!-- Bolt pivot at (70, 100) -->
+                            <polygon points="55,100 62,88 78,88 85,100 78,112 62,112" fill="#64748b" stroke="#cbd5e1" stroke-width="2" />
+                            <circle cx="70" cy="100" r="6" fill="#334155" />
+                            
+                            <!-- Wrench handle -->
+                            <path id="svg-wrench" d="M 70 95 L 220 95" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+                            
+                            <!-- Applied force point at (70+r_px, 100) -->
+                            <circle id="svg-force-origin" cx="220" cy="100" r="5" fill="#f43f5e" />
+
+                            <!-- Force Vector Arrow -->
+                            <path id="svg-force-arrow" d="M 220 100 L 220 40" stroke="#f43f5e" stroke-width="3" marker-end="url(#arrow-red)" />
+                            
+                            <!-- Perpendicular Component Force Arrow -->
+                            <path id="svg-force-perp" d="M 220 100 L 220 40" stroke="#06b6d4" stroke-width="2" stroke-dasharray="3" marker-end="url(#arrow-cyan)" />
+
+                            <!-- Parallel Component Force Arrow -->
+                            <path id="svg-force-para" d="M 220 100 L 220 100" stroke="#10b981" stroke-width="2" stroke-dasharray="3" marker-end="url(#arrow-green)" />
+
+                            <!-- Arc angle indicator -->
+                            <path id="svg-angle-arc" d="M 220 100 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+
+                            <defs>
+                                <marker id="arrow-red" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#f43f5e" /></marker>
+                                <marker id="arrow-cyan" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#06b6d4" /></marker>
+                                <marker id="arrow-green" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Lever Length ($r$): <span id="slider-r-lbl" class="text-indigo-400">1.50 m</span></label>
+                            <input type="range" id="slider-r" min="0.5" max="2.5" step="0.1" value="1.5" class="w-full bg-slate-700 h-1 rounded" oninput="updateTorqueSim()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Applied Force ($F$): <span id="slider-f-lbl" class="text-indigo-400">40 N</span></label>
+                            <input type="range" id="slider-f" min="10" max="80" step="2" value="40" class="w-full bg-slate-700 h-1 rounded" oninput="updateTorqueSim()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Angle ($\theta$): <span id="slider-theta-lbl" class="text-indigo-400">90°</span></label>
+                            <input type="range" id="slider-theta" min="0" max="180" step="5" value="90" class="w-full bg-slate-700 h-1 rounded" oninput="updateTorqueSim()">
+                        </div>
+                    </div>
+
+                    <!-- Component Values breakdown panel -->
+                    <div class="text-[11px] font-mono text-slate-300 border-t border-slate-700/50 pt-2 flex flex-col sm:flex-row justify-between mt-2">
+                        <div>Perpendicular $F_{\perp} = F \sin\theta = <span id="txt-f-perp" class="text-cyan-400 font-bold">40.0</span> N</div>
+                        <div>Parallel $F_{\parallel} = F \cos\theta = <span id="txt-f-para" class="text-green-400 font-bold">0.0</span> N</div>
+                        <div class="text-indigo-300">Torque Equation: $\tau = r F \sin\theta$</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation B: Free Body Rotation and Couples -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation B: Translation vs. Rotation Sandbox</h3>
+                <p class="text-sm">
+                    Demonstrate the mechanical difference between balanced/unbalanced force inputs on an extended floating bar. Apply a **Single Center Force** (pure translation), an **Off-Center Force** (rotation + translation), or a **Rotational Couple** (pure rotation).
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-couple">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Extended Body System: <span id="couple-state-lbl" class="text-indigo-300 font-bold">Stationary</span></div>
+                        <div>Translational Velocity ($v$): <span id="couple-v-lbl" class="text-emerald-400 font-bold">0.00 m/s</span></div>
+                        <div>Angular Velocity ($\omega$): <span id="couple-w-lbl" class="text-amber-400 font-bold">0.00 rad/s</span></div>
+                    </div>
+
+                    <!-- Physics simulation canvas -->
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible" id="svg-couple-canvas">
+                            <!-- Background Grid -->
+                            <rect x="0" y="0" width="100%" height="100%" fill="none" />
+                            
+                            <!-- The Rotatable Bar -->
+                            <g id="svg-bar" transform="translate(170, 100) rotate(0)">
+                                <!-- Center of mass point -->
+                                <circle cx="0" cy="0" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1" />
+                                <text x="0" y="-10" font-size="7" fill="#cbd5e1" text-anchor="middle">CM</text>
+
+                                <!-- The physical structural bar -->
+                                <rect x="-80" y="-8" width="160" height="16" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" rx="4" />
+
+                                <!-- Force Vector Arrows (Rendered when applied) -->
+                                <!-- Force 1 (applied at left end, x=-60) -->
+                                <path id="arrow-f1" d="M -60 0 L -60 -40" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrow-red)" class="hidden" />
+                                <!-- Force 2 (applied at right end, x=60) -->
+                                <path id="arrow-f2" d="M 60 0 L 60 40" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)" class="hidden" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Control Panel Buttons -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                        <button onclick="applyCoupleForce('center')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded transition text-center border border-slate-700">Apply Force at CM</button>
+                        <button onclick="applyCoupleForce('offcenter')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded transition text-center border border-slate-700">Apply Off-Center Force</button>
+                        <button onclick="applyCoupleForce('couple')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded transition text-center">Apply Rotational Couple</button>
+                        <button onclick="resetCoupleSim()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-3 rounded transition text-center">Reset Simulation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation C: Leaning Ladder Static Friction Lab -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation C: Leaning Ladder Equilibrium Rig</h3>
+                <p class="text-sm">
+                    Explore static equilibrium by adjusting the angle of a ladder leaning against a frictionless vertical wall. When the incline angle drops below the critical friction boundary ($\tan\theta < \frac{1}{2\mu_s}$), the ladder loses static equilibrium and slips.
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-ladder">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Static State: <span id="ladder-status" class="text-green-400 font-bold">EQUILIBRIUM SECURE</span></div>
+                        <div>Incline Angle ($\theta$): <span id="lbl-ladder-theta" class="text-amber-400">55°</span></div>
+                        <div>Min Friction required: <span id="lbl-ladder-mumin" class="text-cyan-400 font-bold">0.35</span></div>
+                    </div>
+
+                    <!-- SVG representation of leaning ladder -->
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                            <!-- Frictionless wall (Vertical, x=90) -->
+                            <line x1="90" y1="20" x2="90" y2="160" stroke="#475569" stroke-width="4" />
+                            <line x1="90" y1="20" x2="90" y2="160" stroke="#cbd5e1" stroke-width="1" />
+
+                            <!-- Rough Floor (Horizontal, y=160) -->
+                            <line x1="20" y1="160" x2="320" y2="160" stroke="#475569" stroke-width="4" />
+                            
+                            <!-- Static Ladder -->
+                            <line x1="170" y1="160" x2="90" y2="60" id="svg-ladder" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+
+                            <!-- Dynamic reaction force vectors -->
+                            <!-- Normal force from wall (N_w) horizontal to the right -->
+                            <path d="M 90 60 L 130 60" id="arrow-ladder-nw" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)" />
+                            <text x="135" y="63" font-size="8" fill="#ef4444" font-weight="bold" id="lbl-arrow-nw">Nw</text>
+
+                            <!-- Gravity down from center of mass of the ladder -->
+                            <path d="M 130 110 L 130 145" id="arrow-ladder-w" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)" />
+                            <text x="135" y="140" font-size="8" fill="#3b82f6" font-weight="bold">Weight (W)</text>
+
+                            <!-- Normal force from floor (N_f) vertically up -->
+                            <path d="M 170 160 L 170 120" id="arrow-ladder-nf" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)" />
+                            <text x="175" y="125" font-size="8" fill="#10b981" font-weight="bold">Nf</text>
+
+                            <!-- Friction force from floor (f_s) horizontally left -->
+                            <path d="M 170 160 L 130 160" id="arrow-ladder-fs" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrow-cyan)" />
+                            <text x="125" y="155" font-size="8" fill="#06b6d4" font-weight="bold" id="lbl-arrow-fs">fs</text>
+
+                            <defs>
+                                <marker id="arrow-blue" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#3b82f6" /></marker>
+                                <marker id="arrow-cyan" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#06b6d4" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Incline Angle ($\theta$): <span id="slider-ladder-theta-lbl">55°</span></label>
+                            <input type="range" id="slider-ladder-theta" min="20" max="75" step="1" value="55" class="w-full bg-slate-700 h-1 rounded" oninput="updateLadderSim()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Static Friction ($\mu_s$): <span id="slider-ladder-mu-lbl">0.45</span></label>
+                            <input type="range" id="slider-ladder-mu" min="0.10" max="0.80" step="0.05" value="0.45" class="w-full bg-slate-700 h-1 rounded" oninput="updateLadderSim()">
+                        </div>
+                        <div>
+                            <button onclick="runLadderSlip()" id="btn-ladder-slip" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded transition text-center text-xs">Simulate Slip Test</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Calculations Challenge Workbook -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 1: The Hanging Sign Board</h3>
+                    <span class="text-slate-400 font-mono text-sm">[10 Marks]</span>
+                </div>
+                
+                <!-- SVG Vector Illustration for Task 1 Challenge -->
+                <div class="bg-slate-900 rounded-lg p-4 flex justify-center mb-4">
+                    <svg width="280" height="140" viewBox="0 0 280 140" class="overflow-visible">
+                        <!-- Wall -->
+                        <rect x="10" y="10" width="10" height="110" fill="#475569" />
+                        <line x1="20" y1="10" x2="20" y2="120" stroke="#cbd5e1" stroke-width="1.5" />
+                        <!-- Beam -->
+                        <rect x="20" y="80" width="200" height="10" fill="#d97706" stroke="#451a03" stroke-width="1" />
+                        <!-- Sign Board -->
+                        <rect x="105" y="90" width="40" height="25" fill="#1e293b" stroke="#cbd5e1" />
+                        <text x="125" y="106" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">SIGN</text>
+                        <line x1="110" y1="88" x2="110" y2="90" stroke="#cbd5e1" />
+                        <line x1="140" y1="88" x2="140" y2="90" stroke="#cbd5e1" />
+                        <!-- Cable -->
+                        <line x1="20" y1="30" x2="195" y2="80" stroke="#f43f5e" stroke-width="1.5" />
+                        <!-- Pivot indicator -->
+                        <circle cx="20" cy="85" r="3" fill="#ef4444" />
+                        <!-- Annotations -->
+                        <text x="120" y="75" font-size="8" fill="#94a3b8" text-anchor="middle">Bar CM (2.0 m)</text>
+                        <text x="195" y="70" font-size="8" fill="#f43f5e" text-anchor="middle">45°</text>
+                        <!-- Distance markers -->
+                        <line x1="20" y1="125" x2="220" y2="125" stroke="#cbd5e1" stroke-dasharray="2" />
+                        <text x="120" y="135" font-size="8" fill="#cbd5e1" text-anchor="middle">Total Length = 4.0 m</text>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    A shop sign of mass $70.0\text{ kg}$ is suspended from the center of a uniform horizontal bar of mass $8.0\text{ kg}$ and length $4.0\text{ m}$. The bar is hinged to a wall at one end. A supporting cable is attached $50.0\text{ cm}$ from the free end of the bar, making an angle of $45^\circ$ with the horizontal. (Use $g = 9.81\text{ m s}^{-2}$)
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the tension ($T$) in the supporting cable. [4 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Tension" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Determine the vertical upward force ($F_y$) exerted by the wall hinge on the bar. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Vertical Hinge Force" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">c) Find the horizontal force ($F_x$) exerted by the wall hinge on the bar. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1c-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Horizontal Hinge Force" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Cable Tension</b><br>
+                    Let's take rotational moments about the wall hinge pivot point to eliminate the hinge forces:<br>
+                    $$\Sigma \tau = 0 \implies \tau_{\text{clockwise}} = \tau_{\text{anticlockwise}}$$
+                    The clockwise turning moments are provided by the weights of the horizontal bar and the hanging sign. Both act at the midpoint ($d = 2.0\text{ m}$):<br>
+                    $$W_{\text{bar}} = 8.0\text{ kg} \times 9.81\text{ m s}^{-2} = 78.48\text{ N}$$
+                    $$W_{\text{sign}} = 70.0\text{ kg} \times 9.81\text{ m s}^{-2} = 686.70\text{ N}$$
+                    $$\tau_{\text{clockwise}} = (78.48\text{ N} \times 2.0\text{ m}) + (686.70\text{ N} \times 2.0\text{ m}) = 1530.36\text{ N m}$$
+                    The anticlockwise turning moment is provided by the vertical component of the cable tension ($T \sin(45^\circ)$) acting at $d = 3.5\text{ m}$ ($50\text{ cm}$ from the end of the $4\text{ m}$ bar):<br>
+                    $$\tau_{\text{anticlockwise}} = T \sin(45^\circ) \times 3.5\text{ m}$$
+                    Equating clockwise and anticlockwise moments:<br>
+                    $$T \sin(45^\circ) \times 3.5 = 1530.36\text{ N m} \implies T \times 2.4749 = 1530.36 \implies T \approx \mathbf{618.4\text{ N}}.$$</p>
+                    
+                    <p><b>Part b): Vertical Hinge Force ($F_y$)</b><br>
+                    Using vertical translational equilibrium: $\Sigma F_y = 0$<br>
+                    $$F_y + T \sin(45^\circ) - W_{\text{bar}} - W_{\text{sign}} = 0$$
+                    $$F_y + (618.4 \times 0.7071) - 78.48 - 686.70 = 0$$
+                    $$F_y + 437.24 - 765.18 = 0 \implies F_y \approx \mathbf{327.9\text{ N}}.$$</p>
+
+                    <p><b>Part c): Horizontal Hinge Force ($F_x$)</b><br>
+                    Using horizontal translational equilibrium: $\Sigma F_x = 0$<br>
+                    $$F_x - T \cos(45^\circ) = 0 \implies F_x = 618.4 \times 0.7071 \approx \mathbf{437.3\text{ N}}.$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 2: Leaning Ladder Slip Threshold</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                
+                <!-- SVG Vector Illustration for Task 2 Challenge -->
+                <div class="bg-slate-900 rounded-lg p-4 flex justify-center mb-4">
+                    <svg width="280" height="140" viewBox="0 0 280 140" class="overflow-visible">
+                        <!-- Wall -->
+                        <line x1="80" y1="10" x2="80" y2="120" stroke="#64748b" stroke-width="4" />
+                        <!-- Ground -->
+                        <line x1="40" y1="120" x2="240" y2="120" stroke="#cbd5e1" stroke-width="3" />
+                        <!-- Ladder -->
+                        <line x1="164" y1="120" x2="80" y2="30" stroke="#fb923c" stroke-width="4" />
+                        <!-- Angles & annotations -->
+                        <text x="145" y="115" font-size="8" fill="#cbd5e1">55°</text>
+                        <text x="135" y="70" font-size="8" fill="#94a3b8" text-anchor="middle">Ladder CM (m=12 kg)</text>
+                        <text x="70" y="30" font-size="8" fill="#ef4444" text-anchor="end">Smooth Wall (frictionless)</text>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    A uniform ladder of mass $12.0\text{ kg}$ leans against a smooth, frictionless vertical wall. The ladder is at rest and makes an incline angle of $55^\circ$ with the horizontal floor. (Use $g = 9.81\text{ m s}^{-2}$)
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the magnitude of the normal force ($N_w$) exerted on the ladder by the vertical wall. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Reaction Force" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Determine the minimum coefficient of static friction ($\mu_s$) required between the floor and the ladder to prevent slipping. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Friction Coefficient" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Wall Normal Force ($N_w$)</b><br>
+                    The weight of the ladder acts vertically down from its midpoint: $W = 12.0\text{ kg} \times 9.81\text{ m s}^{-2} = 117.72\text{ N}$.<br>
+                    Let's take turning moments about the base of the ladder on the floor. Let the length of the ladder be $L$:<br>
+                    $$\Sigma \tau = 0 \implies N_w \times L \sin(55^\circ) - W \times \frac{L}{2} \cos(55^\circ) = 0$$
+                    Divide out the length $L$ and solve for $N_w$:<br>
+                    $$N_w \sin(55^\circ) = \frac{117.72}{2} \cos(55^\circ) \implies N_w = \frac{58.86}{\tan(55^\circ)} = \frac{58.86}{1.4281} \approx \mathbf{41.2\text{ N}}.$$</p>
+                    
+                    <p><b>Part b): Minimum Static Friction Coefficient ($\mu_s$)</b><br>
+                    For translational equilibrium:<br>
+                    - Vertical: Normal force at floor $N_f = W = 117.72\text{ N}$.<br>
+                    - Horizontal: Static friction force $f_s = N_w = 41.2\text{ N}$.<br>
+                    The friction must satisfy the inequality limit $f_s \leq \mu_s N_f$:<br>
+                    $$\mu_s \geq \frac{f_s}{N_f} = \frac{41.2}{117.72} \approx \mathbf{0.35}.$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 3: The Wheelbarrow Lever</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                
+                <!-- SVG Vector Illustration for Task 3 Challenge -->
+                <div class="bg-slate-900 rounded-lg p-4 flex justify-center mb-4">
+                    <svg width="280" height="140" viewBox="0 0 280 140" class="overflow-visible">
+                        <!-- Wheel Axle (Pivot) at x=50, y=100 -->
+                        <circle cx="50" cy="100" r="12" fill="none" stroke="#94a3b8" stroke-width="3" />
+                        <circle cx="50" cy="100" r="4" fill="#cbd5e1" />
+                        <text x="50" y="125" font-size="8" fill="#94a3b8" text-anchor="middle">Axle Pivot</text>
+
+                        <!-- Main barrow frame/handles -->
+                        <line x1="50" y1="100" x2="230" y2="60" stroke="#e2e8f0" stroke-width="3" />
+                        <line x1="210" y1="65" x2="230" y2="60" stroke="#f43f5e" stroke-width="5" /> <!-- Grip -->
+
+                        <!-- Barrow tub/bucket -->
+                        <polygon points="80,93 140,80 150,50 70,50" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" />
+                        
+                        <!-- Center of gravity dot at x=110, y=70 -->
+                        <circle cx="110" cy="70" r="4" fill="#fb923c" />
+                        <!-- Load weight arrow downwards -->
+                        <path d="M 110 70 L 110 100" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red-ch3)" />
+                        <text x="115" y="95" font-size="8" fill="#ef4444" font-weight="bold">W = 700 N</text>
+
+                        <!-- Effort lifting force arrow at handles (x=210, y=65) upward -->
+                        <path d="M 210 65 L 210 35" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow-green-ch3)" />
+                        <text x="215" y="42" font-size="8" fill="#10b981" font-weight="bold">Force (F)</text>
+
+                        <!-- Dimension labels -->
+                        <line x1="50" y1="130" x2="110" y2="130" stroke="#cbd5e1" stroke-opacity="0.5" stroke-dasharray="1" />
+                        <text x="80" y="138" font-size="7" fill="#cbd5e1" text-anchor="middle">0.80 m</text>
+                        
+                        <line x1="110" y1="130" x2="210" y2="130" stroke="#cbd5e1" stroke-opacity="0.5" stroke-dasharray="1" />
+                        <text x="160" y="138" font-size="7" fill="#cbd5e1" text-anchor="middle">1.20 m</text>
+
+                        <defs>
+                            <marker id="arrow-red-ch3" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#ef4444" /></marker>
+                            <marker id="arrow-green-ch3" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    A heavy wheelbarrow carries a load such that the total combined center of gravity is located $0.80\text{ m}$ horizontally from the wheel axle (pivot). The hand grips are located a further $1.20\text{ m}$ horizontally from the center of gravity ($2.00\text{ m}$ total from the axle). If the total combined weight of the wheelbarrow and load is $700\text{ N}$:
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">Calculate the vertical lifting force ($F$) required on the handles to support the wheelbarrow off the ground. [4 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Lifting Force" step="1">
+                            <span class="text-slate-500 text-sm">$\text{N}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold">Check Answer</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>Model the wheelbarrow as a class-2 lever with the pivot located at the wheel axle ($x = 0$):</p>
+                    <p>• Clockwise moment is caused by the load weight ($W = 700\text{ N}$) acting at $d = 0.80\text{ m}$:<br>
+                    $$\tau_{\text{clockwise}} = 700\text{ N} \times 0.80\text{ m} = 560\text{ N m}$$</p>
+                    <p>• Anticlockwise moment is caused by the vertical lifting force ($F$) acting at the total handle distance of $d = 0.80 + 1.20 = 2.00\text{ m}$:<br>
+                    $$\tau_{\text{anticlockwise}} = F \times 2.00\text{ m}$$</p>
+                    <p>Equating moments for static rotational equilibrium ($\Sigma \tau = 0$):<br>
+                    $$F \times 2.00\text{ m} = 560\text{ N m} \implies F = \frac{560}{2.00} = \mathbf{280\text{ N}}.$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-indigo-50/30 p-8 rounded-3xl border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. How is rotational equilibrium defined for a planar rigid body?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">A: The net translational force is zero ($\Sigma F = 0$).</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">B: The sum of all horizontal forces equals vertical forces.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">C: The sum of all clockwise torques equals anticlockwise torques ($\Sigma \tau = 0$) about any pivot.</button>
+                        <button onclick="checkMCQ(1, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">D: The body has zero linear velocity.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. Under what condition is maximum torque achieved for an applied force?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">A: When the force acts parallel to the lever arm ($\theta = 0^\circ$).</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">B: When the force acts perpendicular to the lever arm ($\theta = 90^\circ$).</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">C: When the force acts at the pivot point ($r = 0\text{ m}$).</button>
+                        <button onclick="checkMCQ(2, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">D: When the force angle is obtuse ($\theta = 180^\circ$).</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. What is the fundamental physical effect of applying a couple of forces to a rigid body?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">A: It produces a linear acceleration without any rotation.</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">B: It produces a pure rotational turning effect without translational acceleration.</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">C: It collapses the structural frame due to high shear stress.</button>
+                        <button onclick="checkMCQ(3, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">D: It permanently shifts the position of the center of mass.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. What is the unit of planar torque in S.I. notation?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">A: Newtons per meter ($\text{N m}^{-1}$)</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: Newton-meters ($\text{N m}$)</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">C: Joules per second ($\text{J s}^{-1}$)</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">D: Pascals ($\text{Pa}$)</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. For a uniform leaning ladder resting on rough ground and leaning on a smooth frictionless wall, what prevents the ladder base from sliding outward?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">A: The normal reaction force of the frictionless vertical wall.</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">B: The static friction force between the ladder base and the floor, directed inward towards the wall.</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">C: The gravitational vertical force acting at the center of mass.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-200 py-12 px-6 text-center text-sm border-t border-indigo-950">
+        <p>&copy; 2026 Rotational Motion & Torque Learning Module. Variables and equations formatted in standard LaTeX.</p>
+    </footer>
+
+    <script>
+        // --- 1. SIMULATION A: TORQUE WRENCH VECTOR LAB ---
+        let simRadius = 1.5; // m
+        let simForce = 40; // N
+        let simTheta = 90; // degrees
+
+        function updateTorqueSim() {
+            simRadius = parseFloat(document.getElementById('slider-r').value);
+            simForce = parseFloat(document.getElementById('slider-f').value);
+            simTheta = parseFloat(document.getElementById('slider-theta').value);
+
+            // update labels
+            document.getElementById('slider-r-lbl').innerText = simRadius.toFixed(2) + ' m';
+            document.getElementById('slider-f-lbl').innerText = simForce + ' N';
+            document.getElementById('slider-theta-lbl').innerText = simTheta + '°';
+
+            document.getElementById('lbl-torque-r').innerText = simRadius.toFixed(2) + ' m';
+            document.getElementById('lbl-torque-theta').innerText = simTheta + '°';
+
+            // calculate torque: r * f * sin(theta)
+            const radians = simTheta * Math.PI / 180;
+            const fPerp = simForce * Math.sin(radians);
+            const fPara = simForce * Math.cos(radians);
+            const torque = simRadius * fPerp;
+
+            document.getElementById('lbl-torque-val').innerText = torque.toFixed(1) + ' Nm';
+            document.getElementById('txt-f-perp').innerText = fPerp.toFixed(1);
+            document.getElementById('txt-f-para').innerText = Math.abs(fPara).toFixed(1);
+
+            // Animate SVG elements
+            const pivotX = 70;
+            const pivotY = 100;
+            const scaleDistance = 60; // 1 m = 60 px
+            const rPx = simRadius * scaleDistance;
+            const forceEndX = pivotX + rPx;
+
+            // reposition wrench length
+            document.getElementById('svg-wrench').setAttribute('d', `M ${pivotX} 95 L ${forceEndX} 95`);
+            document.getElementById('svg-force-origin').setAttribute('cx', forceEndX);
+
+            // reposition force arrows (scale: 1 N = 1.2 px)
+            const scaleForce = 1.2;
+            const arrowX = forceEndX + (fPara * scaleForce);
+            const arrowY = pivotY - (fPerp * scaleForce); // up is negative y
+
+            document.getElementById('svg-force-arrow').setAttribute('d', `M ${forceEndX} ${pivotY} L ${arrowX} ${arrowY}`);
+            document.getElementById('svg-force-perp').setAttribute('d', `M ${forceEndX} ${pivotY} L ${forceEndX} ${arrowY}`);
+            document.getElementById('svg-force-para').setAttribute('d', `M ${forceEndX} ${pivotY} L ${arrowX} ${pivotY}`);
+
+            // draw theta angle arc
+            const arcRadius = 15;
+            const arcStartAngle = 0;
+            const arcEndAngle = -radians; // clockwise is negative
+            const arcStartX = forceEndX + arcRadius;
+            const arcStartY = pivotY;
+            const arcEndX = forceEndX + arcRadius * Math.cos(arcEndAngle);
+            const arcEndY = pivotY + arcRadius * Math.sin(arcEndAngle);
+            const largeArcFlag = radians > Math.PI ? 1 : 0;
+            const sweepFlag = 0; // counterclockwise arc
+
+            const angleArc = document.getElementById('svg-angle-arc');
+            if (simTheta > 0 && simTheta < 180) {
+                angleArc.setAttribute('d', `M ${arcStartX} ${arcStartY} A ${arcRadius} ${arcRadius} 0 ${largeArcFlag} ${sweepFlag} ${arcEndX} ${arcEndY}`);
+            } else {
+                angleArc.setAttribute('d', 'M 0 0');
+            }
+        }
+
+
+        // --- 2. SIMULATION B: TRANS VS ROTATION SANDBOX ---
+        let coupleMode = 'stationary';
+        let barAngle = 0; // deg
+        let barX = 170; // px
+        let barV = 0;
+        let barW = 0;
+        let physicsAnimId = null;
+
+        function applyCoupleForce(mode) {
+            resetCoupleSim();
+            coupleMode = mode;
+
+            const stateLbl = document.getElementById('couple-state-lbl');
+            const arrow1 = document.getElementById('arrow-f1');
+            const arrow2 = document.getElementById('arrow-f2');
+
+            if (mode === 'center') {
+                stateLbl.innerText = "Linear Translation Only";
+                // Force applied directly in the middle
+                arrow1.setAttribute('d', 'M 0 0 L 0 -45');
+                arrow1.setAttribute('class', 'block');
+                arrow2.setAttribute('class', 'hidden');
+                barV = 1.5; // translational velocity
+                barW = 0;   // zero spin
+            } else if (mode === 'offcenter') {
+                stateLbl.innerText = "Simultaneous Translation & Rotation";
+                // Force applied off center on the left end
+                arrow1.setAttribute('d', 'M -60 0 L -60 -45');
+                arrow1.setAttribute('class', 'block');
+                arrow2.setAttribute('class', 'hidden');
+                barV = 0.8; // some translation
+                barW = 1.8; // some spin
+            } else if (mode === 'couple') {
+                stateLbl.innerText = "Pure Rotational Couple";
+                // Two equal and opposite forces at both ends
+                arrow1.setAttribute('d', 'M -60 0 L -60 -45');
+                arrow2.setAttribute('d', 'M 60 0 L 60 45');
+                arrow1.setAttribute('class', 'block');
+                arrow2.setAttribute('class', 'block');
+                barV = 0;   // zero translation
+                barW = 3.5; // maximum spin
+            }
+
+            runPhysicsLoop();
+        }
+
+        function runPhysicsLoop() {
+            barAngle += barW;
+            barX += barV;
+
+            const bar = document.getElementById('svg-bar');
+            bar.setAttribute('transform', `translate(${barX}, 100) rotate(${barAngle})`);
+
+            // update numerical readouts
+            document.getElementById('couple-v-lbl').innerText = (barV * 0.1).toFixed(2) + ' m/s';
+            document.getElementById('couple-w-lbl').innerText = (barW * 0.1).toFixed(2) + ' rad/s';
+
+            // wrap around boundaries
+            if (barX > 320) {
+                barX = 40;
+            }
+
+            physicsAnimId = requestAnimationFrame(runPhysicsLoop);
+        }
+
+        // Reset
+        function resetCoupleSim() {
+            cancelAnimationFrame(physicsAnimId);
+            barAngle = 0;
+            barX = 170;
+            barV = 0;
+            barW = 0;
+            
+            const bar = document.getElementById('svg-bar');
+            bar.setAttribute('transform', `translate(170, 100) rotate(0)`);
+
+            document.getElementById('arrow-f1').setAttribute('class', 'hidden');
+            document.getElementById('arrow-f2').setAttribute('class', 'hidden');
+
+            document.getElementById('couple-state-lbl').innerText = "Stationary";
+            document.getElementById('couple-v-lbl').innerText = '0.00 m/s';
+            document.getElementById('couple-w-lbl').innerText = '0.00 rad/s';
+        }
+
+
+        // --- 3. SIMULATION C: LEANING LADDER EQUILIBRIUM ---
+        let ladderTheta = 55;
+        let ladderMu = 0.45;
+        let isSlipping = false;
+        let slipAngle = 55;
+        let slipAnimId = null;
+
+        function updateLadderSim() {
+            if (isSlipping) return;
+
+            ladderTheta = parseInt(document.getElementById('slider-ladder-theta').value);
+            ladderMu = parseFloat(document.getElementById('slider-ladder-mu').value);
+
+            document.getElementById('slider-ladder-theta-lbl').innerText = ladderTheta + '°';
+            document.getElementById('slider-ladder-mu-lbl').innerText = ladderMu.toFixed(2);
+            document.getElementById('lbl-ladder-theta').innerText = ladderTheta + '°';
+
+            // minimum static friction coefficient needed: mu_min = 1 / (2 * tan(theta))
+            const radians = ladderTheta * Math.PI / 180;
+            const muMin = 1 / (2 * Math.tan(radians));
+            document.getElementById('lbl-ladder-mumin').innerText = muMin.toFixed(2);
+
+            // update ladder position visually in SVG
+            // Floor line is at y=160. Wall is at x=90.
+            // Ladder base coordinate: x = 90 + 140 * cos(theta), y = 160.
+            // Ladder top coordinate: x = 90, y = 160 - 140 * sin(theta)
+            const rx = 140 * Math.cos(radians);
+            const ry = 140 * Math.sin(radians);
+            const baseX = 90 + rx;
+            const topY = 160 - ry;
+
+            document.getElementById('svg-ladder').setAttribute('x1', baseX);
+            document.getElementById('svg-ladder').setAttribute('y1', 160);
+            document.getElementById('svg-ladder').setAttribute('x2', 90);
+            document.getElementById('svg-ladder').setAttribute('y2', topY);
+
+            // reposition force arrows
+            const midX = 90 + (rx / 2);
+            const midY = 160 - (ry / 2);
+
+            document.getElementById('arrow-ladder-nw').setAttribute('d', `M 90 ${topY} L 130 ${topY}`);
+            document.getElementById('lbl-arrow-nw').setAttribute('y', topY + 3);
+
+            document.getElementById('arrow-ladder-w').setAttribute('d', `M ${midX} ${midY} L ${midX} ${midY + 35}`);
+
+            document.getElementById('arrow-ladder-nf').setAttribute('d', `M ${baseX} 160 L ${baseX} 125`);
+            document.getElementById('arrow-ladder-fs').setAttribute('d', `M ${baseX} 160 L ${baseX - 35} 160`);
+            document.getElementById('lbl-arrow-fs').setAttribute('x', baseX - 45);
+
+            // verify physical stability
+            const status = document.getElementById('ladder-status');
+            const slipBtn = document.getElementById('btn-ladder-slip');
+
+            if (ladderMu >= muMin) {
+                status.innerText = "EQUILIBRIUM SECURE";
+                status.className = "text-green-400 font-bold";
+                slipBtn.innerText = "Stable (Cannot Slip)";
+                slipBtn.disabled = true;
+                slipBtn.className = "w-full bg-slate-700 text-slate-400 font-bold py-2 px-3 rounded cursor-not-allowed text-center text-xs";
+            } else {
+                status.innerText = "CRITICAL: SLIP LIMIT EXCEEDED!";
+                status.className = "text-red-500 font-bold animate-pulse";
+                slipBtn.innerText = "Simulate Slip Test";
+                slipBtn.disabled = false;
+                slipBtn.className = "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded transition text-center text-xs";
+            }
+        }
+
+        function runLadderSlip() {
+            if (isSlipping) return;
+            isSlipping = true;
+            slipAngle = ladderTheta;
+
+            document.getElementById('slider-ladder-theta').disabled = true;
+            document.getElementById('slider-ladder-mu').disabled = true;
+            document.getElementById('btn-ladder-slip').disabled = true;
+
+            animateLadderSlip();
+        }
+
+        function animateLadderSlip() {
+            // angle decreases rapidly as ladder falls flat
+            slipAngle -= 1.8;
+            if (slipAngle <= 3) {
+                slipAngle = 0;
+                isSlipping = false;
+                cancelAnimationFrame(slipAnimId);
+
+                // unlock controls
+                document.getElementById('slider-ladder-theta').disabled = false;
+                document.getElementById('slider-ladder-mu').disabled = false;
+                document.getElementById('btn-ladder-slip').disabled = false;
+                updateLadderSim();
+            } else {
+                const radians = slipAngle * Math.PI / 180;
+                const rx = 140 * Math.cos(radians);
+                const ry = 140 * Math.sin(radians);
+                const baseX = 90 + rx;
+                const topY = 160 - ry;
+
+                document.getElementById('svg-ladder').setAttribute('x1', baseX);
+                document.getElementById('svg-ladder').setAttribute('y1', 160);
+                document.getElementById('svg-ladder').setAttribute('x2', 90);
+                document.getElementById('svg-ladder').setAttribute('y2', topY);
+
+                // hide force vectors during sliding
+                document.getElementById('arrow-ladder-nw').setAttribute('d', 'M 0 0 L 0 0');
+                document.getElementById('arrow-ladder-nf').setAttribute('d', 'M 0 0 L 0 0');
+                document.getElementById('arrow-ladder-fs').setAttribute('d', 'M 0 0 L 0 0');
+
+                document.getElementById('ladder-status').innerText = "SLIPPING DOWN!";
+
+                slipAnimId = requestAnimationFrame(animateLadderSlip);
+            }
+        }
+
+
+        // --- 4. CALCULATION CHALLENGES CHECKS ---
+        function toggleSolution(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const valC = parseFloat(document.getElementById('task1c-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // Exact outputs:
+            // a) Tension T = 1530.36 / (3.5 * sin(45)) = 618.4 N
+            // b) Vertical hinge force Fy = 765.18 - T sin(45) = 327.9 N
+            // c) Horizontal hinge force Fx = T cos(45) = 437.3 N
+            let correctA = Math.abs(valA - 618.4) < 1.5;
+            let correctB = Math.abs(valB - 327.9) < 1.5;
+            let correctC = Math.abs(valC - 437.3) < 1.5;
+
+            if (correctA && correctB && correctC) {
+                msg.textContent = "Correct! You solved the cable tension and hinge forces perfectly.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB || correctC) {
+                msg.textContent = `Partial Success! Check remaining parts.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use planar equilibrium equations: Στ = 0, ΣFy = 0, and ΣFx = 0.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // Exact outputs:
+            // a) Wall Normal Nw = 41.2 N
+            // b) Min friction coeff mu_min = 0.35
+            let correctA = Math.abs(valA - 41.2) < 0.3;
+            let correctB = Math.abs(valB - 0.35) < 0.02;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Normal force from wall is exactly 41.2 N and minimum friction is 0.35.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Recheck calculations.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Take moments about the base to find Nw, then evaluate mu_s = Nw / W.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const val = parseFloat(document.getElementById('task3-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // Exact output: Lifting force = 280 N
+            if (Math.abs(val - 280) < 3) {
+                msg.textContent = "Correct! The vertical lifting force required is exactly 280 N.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Equate the moments about the wheel axle: F * 2.0 = 700 * 0.8.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+
+        // --- 5. MULTIPLE CHOICE KNOWLEDGE CHECKS ---
+        const answers = {
+            1: 'C',
+            2: 'B',
+            3: 'B',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === answers[qNum]) {
+                feedback.innerText = "Correct! Your rotational mechanics knowledge is solid.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${answers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+
+        // Initialize simulations on start
+        updateTorqueSim();
+        updateLadderSim();
+    </script>
+</body>
+</html>
